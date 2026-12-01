@@ -1,0 +1,223 @@
+{
+  "actualizado": "2026-12-01",
+  "fuente": "https://bcv.org.ve/instituciones-bancarias-participantes-en-la-camara-de-compensacion-electronica",
+  "bancos": [
+    {
+      "codigo": "0001",
+      "nombre": "Banco Central de Venezuela",
+      "corto": "BCV",
+      "activo": true,
+      "pagoMovil": false
+    },
+    {
+      "codigo": "0102",
+      "nombre": "Banco de Venezuela, S.A. Banco Universal",
+      "corto": "Banco de Venezuela",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0104",
+      "nombre": "Banco Venezolano de Crédito, S.A. Banco Universal",
+      "corto": "Venezolano de Crédito",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0105",
+      "nombre": "Banco Mercantil, C.A. Banco Universal",
+      "corto": "Mercantil",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0108",
+      "nombre": "Banco Provincial, S.A. Banco Universal",
+      "corto": "BBVA Provincial",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0114",
+      "nombre": "Banco del Caribe, C.A. Banco Universal",
+      "corto": "Bancaribe",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0115",
+      "nombre": "Banco Exterior, C.A. Banco Universal",
+      "corto": "Banco Exterior",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0116",
+      "nombre": "Banco Occidental de Descuento, Banco Universal, C.A.",
+      "corto": "BOD",
+      "activo": false,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0128",
+      "nombre": "Banco Caroní, C.A. Banco Universal",
+      "corto": "Banco Caroní",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0134",
+      "nombre": "Banesco Banco Universal, C.A.",
+      "corto": "Banesco",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0137",
+      "nombre": "Banco Sofitasa Banco Universal, C.A.",
+      "corto": "Sofitasa",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0138",
+      "nombre": "Banco Plaza, Banco Universal",
+      "corto": "Banco Plaza",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0146",
+      "nombre": "Banco de la Gente Emprendedora, C.A.",
+      "corto": "Bangente",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0151",
+      "nombre": "Banco Fondo Común, C.A. Banco Universal",
+      "corto": "BFC",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0156",
+      "nombre": "100% Banco, Banco Universal, C.A.",
+      "corto": "100% Banco",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0157",
+      "nombre": "DelSur, Banco Universal, C.A.",
+      "corto": "DelSur",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0163",
+      "nombre": "Banco del Tesoro, C.A. Banco Universal",
+      "corto": "Banco del Tesoro",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0166",
+      "nombre": "Banco Agrícola de Venezuela, C.A. Banco Universal",
+      "corto": "Banco Agrícola",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0168",
+      "nombre": "Bancrecer, S.A. Banco Microfinanciero",
+      "corto": "Bancrecer",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0169",
+      "nombre": "R4, Banco Microfinanciero, C.A.",
+      "corto": "R4",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0171",
+      "nombre": "Banco Activo, C.A. Banco Universal",
+      "corto": "Banco Activo",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0172",
+      "nombre": "Bancamiga Banco Universal, C.A.",
+      "corto": "Bancamiga",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0173",
+      "nombre": "Banco Internacional de Desarrollo, C.A. Banco Universal",
+      "corto": "BID",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0174",
+      "nombre": "Banplus Banco Universal, C.A.",
+      "corto": "Banplus",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0175",
+      "nombre": "Banco Digital de los Trabajadores, Banco Universal, C.A.",
+      "corto": "BDT",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0176",
+      "nombre": "Novo Banco, S.A. Sucursal Venezuela",
+      "corto": "Novo Banco",
+      "activo": false,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0177",
+      "nombre": "Banco de la Fuerza Armada Nacional Bolivariana, B.U.",
+      "corto": "BANFANB",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0178",
+      "nombre": "N58 Banco Digital, Banco Microfinanciero",
+      "corto": "N58 Banco Digital",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0190",
+      "nombre": "Citibank N.A. Sucursal Venezuela",
+      "corto": "Citibank",
+      "activo": false,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0191",
+      "nombre": "Banco Nacional de Crédito, C.A. Banco Universal",
+      "corto": "BNC",
+      "activo": true,
+      "pagoMovil": true
+    },
+    {
+      "codigo": "0601",
+      "nombre": "Instituto Municipal de Crédito Popular",
+      "corto": "IMCP",
+      "activo": true,
+      "pagoMovil": true
+    }
+  ]
+}

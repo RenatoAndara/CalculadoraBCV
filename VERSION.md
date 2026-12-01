@@ -4,6 +4,29 @@ Todas las modificaciones notables de este proyecto están documentadas en este a
 
 ---
 
+## [1.6.0] - 2026-12-01
+
+### 💳 Perfiles de pago (Pago Móvil) y botón Compartir
+- **Pantalla aparte "Perfiles de pago"** (fila nueva bajo el interruptor USDT): lista, **crea, edita y borra** perfiles. Al borrar, una advertencia explica que se elimina de este teléfono y no se puede deshacer.
+- **Solo Pago Móvil por ahora**, con el selector de tipo ya listo para Binance y transferencia (aparecen como "próximamente"). El modelo es una unión por `tipo` ([`src/types/payment.ts`](src/types/payment.ts)): agregar un tipo no toca los perfiles guardados.
+- Cada perfil: nombre del titular, teléfono (prefijo 0424/0414/0412/0416/0426/0422 + 7 dígitos), documento (V, E, P, J, G) y banco con buscador por nombre o código. **El prefijo no trae valor por defecto**, para no guardar uno equivocado sin darse cuenta.
+- **Todo queda solo en el teléfono** (`localStorage`): no se envía a ningún servidor. Se rechazan duplicados (mismo banco, teléfono y documento).
+- **Botón Compartir** en el resultado: vista previa del mensaje (monto, tasa y fecha valor, desglose de IVA/IGTF) y, si se elige, los datos de Pago Móvil. Se envía por la **hoja de compartir de Android** (WhatsApp, SMS, Telegram, correo…) o se **copia** al portapapeles. Cada perfil también se puede compartir solo, desde la lista.
+- El documento se muestra con puntos (V-12.345.678) pero se comparte sin ellos (V-12345678) para poder pegarlo en la app del banco. Se recuerda el último perfil elegido.
+- Plugin nativo propio [`CompartirPlugin.java`](android/app/src/main/java/com/calculadora/bcv/CompartirPlugin.java): no agrega paquetes npm (el `package-lock.json` no cambia). Si falla, usa Web Share y luego el portapapeles.
+- El botón **Atrás** de Android vuelve de la pantalla de perfiles (y del formulario) a la calculadora en vez de cerrar la app.
+
+### 🏦 Bancos de Venezuela, con actualización semanal
+- [`public/bancos.json`](public/bancos.json): código (siempre texto, `"0134"`), nombre oficial, nombre corto y estado, tomado del listado de la Cámara de Compensación Electrónica del BCV. Los bancos liquidados (BOD, Citibank, Novo Banco) quedan como inactivos y el BCV (0001) no se ofrece en Pago Móvil.
+- [`scripts/update_bancos.py`](scripts/update_bancos.py) + [`update-bancos.yml`](.github/workflows/update-bancos.yml): cada lunes (6:00 am, hora de Venezuela) lee el PDF oficial del BCV. **Nunca borra un banco** (los desactiva) y **no escribe nada** si el resultado es dudoso (menos de 20 bancos, faltan Banesco/Mercantil/Venezuela o se darían de baja más de 5 de golpe).
+- La app descarga el listado solo al abrir la pantalla de perfiles y como mucho una vez por semana; sin conexión usa la copia guardada o el listado de respaldo incluido en la app.
+
+### 🧪 Pruebas
+- Nuevas: bancos, validación, perfiles, conversión, mensajes y el actualizador de bancos (`python -m unittest scripts/test_update_bancos.py`).
+- La aritmética de conversión pasó a [`src/services/conversion.ts`](src/services/conversion.ts) para que la calculadora y el mensaje compartido usen exactamente los mismos números.
+
+---
+
 ## [1.5.1] - 2026-11-20
 
 ### 🐛 La tasa del siguiente día hábil llegaba tarde (o no llegaba)

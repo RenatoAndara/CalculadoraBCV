@@ -90,3 +90,9 @@ Para resolver la necesidad tanto contable (facturación legal con la tasa vigent
 ## 4. Estado de Conectividad y Persistencia
 - **Detección Online/Offline:** Monitoreo activo de eventos de red `window.online` y `window.offline`.
 - **Persistencia de Preferencias:** La divisa seleccionada (USD/EUR), el sentido de conversión, la modalidad de tasa elegida (vigente o próximo día) y las casillas de IVA/IGTF se conservan automáticamente entre sesiones mediante `localStorage`.
+
+### 4.1 Perfiles de pago y privacidad (v1.6.0)
+- Los perfiles de Pago Móvil (nombre, teléfono, documento y banco) se guardan **únicamente en el teléfono**. La app no los envía a ningún servidor ni los incluye en ninguna consulta de red.
+- Salen del teléfono solo cuando el usuario toca **Compartir** (o **Copiar**) y elige el destino; la vista previa muestra exactamente qué se enviará.
+- Borrar un perfil (o desinstalar la app) elimina el dato sin copia de respaldo; la pantalla lo advierte.
+- El listado de bancos es público (BCV) y se actualiza solo: no contiene datos del usuario.

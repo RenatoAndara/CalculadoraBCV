@@ -4,13 +4,23 @@
  * Autor: Renato Andara (RA 2026)
  */
 import React, { useState } from 'react';
-import { Copy, Check, ArrowLeftRight } from 'lucide-react';
+import { Copy, Check, ArrowLeftRight, Share2 } from 'lucide-react';
 import type { ConversionDirection, Currency, Divisa } from '../types';
+import type { Banco, PaymentProfile } from '../types/payment';
 import { formatCurrency, formatForCopy, formatRate, parseCleanNumber } from '../utils/formatters';
+import { calcularConversion } from '../services/conversion';
+import { leerBancos } from '../services/bancos';
+import { CompartirModal } from './CompartirModal';
 
 interface CalculatorProps {
   activeRate: number;
   rateLabel: string;
+  /** Fecha valor de la tasa BCV en uso (se incluye al compartir; no aplica a Binance) */
+  rateDate: string;
+  /** Perfiles de pago guardados, para incluirlos al compartir */
+  perfiles: PaymentProfile[];
+  /** Abre la pantalla de perfiles directamente en "Nuevo perfil" */
+  onCrearPerfil: () => void;
   selectedCurrency: Divisa;
   direction: ConversionDirection;
   onToggleDirection: () => void;
@@ -27,6 +37,9 @@ const NOMBRE: Record<Currency, string> = { USD: 'USD', EUR: 'EUR', USDT: 'USDT',
 export const Calculator: React.FC<CalculatorProps> = ({
   activeRate,
   rateLabel,
+  rateDate,
+  perfiles,
+  onCrearPerfil,
   selectedCurrency,
   direction,
   onToggleDirection,
@@ -37,16 +50,13 @@ export const Calculator: React.FC<CalculatorProps> = ({
   includeIGTF,
 }) => {
   const [copied, setCopied] = useState(false);
+  // Al abrir "Compartir" se lee el listado de bancos (null = cerrado)
+  const [bancosCompartir, setBancosCompartir] = useState<Banco[] | null>(null);
   const isToVes = direction === 'TO_VES';
   const numInput = parseCleanNumber(inputAmount);
 
-  let baseResult = 0;
-  if (numInput > 0 && activeRate > 0) {
-    baseResult = isToVes ? numInput * activeRate : numInput / activeRate;
-  }
-  const ivaAmount = includeIVA ? baseResult * 0.16 : 0;
-  const igtfAmount = includeIGTF ? baseResult * 0.03 : 0;
-  const totalResult = baseResult + ivaAmount + igtfAmount;
+  const conversion = calcularConversion(numInput, activeRate, direction, includeIVA, includeIGTF);
+  const { baseResult, ivaAmount, igtfAmount, totalResult } = conversion;
 
   const fromCurrency: Currency = isToVes ? selectedCurrency : 'VES';
   const toCurrency: Currency = isToVes ? 'VES' : selectedCurrency;
@@ -118,17 +128,28 @@ export const Calculator: React.FC<CalculatorProps> = ({
               1 {NOMBRE[selectedCurrency]} = {formatRate(activeRate)} Bs. · {rateLabel}
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleCopy}
-            disabled={totalResult <= 0}
-            title="Copia el monto sin separador de miles (ej. 45581,22)"
-            className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-all ${
-              copied ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-slate-800 border-slate-600 text-slate-200 active:scale-95'
-            } disabled:opacity-30`}
-          >
-            {copied ? <><Check className="w-3.5 h-3.5" />{formatForCopy(totalResult)}</> : <><Copy className="w-3.5 h-3.5" />Copiar</>}
-          </button>
+          <div className="flex-shrink-0 flex flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={handleCopy}
+              disabled={totalResult <= 0}
+              title="Copia el monto sin separador de miles (ej. 45581,22)"
+              className={`flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-all ${
+                copied ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-slate-800 border-slate-600 text-slate-200 active:scale-95'
+              } disabled:opacity-30`}
+            >
+              {copied ? <><Check className="w-3.5 h-3.5" />{formatForCopy(totalResult)}</> : <><Copy className="w-3.5 h-3.5" />Copiar</>}
+            </button>
+            <button
+              type="button"
+              onClick={() => setBancosCompartir(leerBancos())}
+              disabled={totalResult <= 0}
+              title="Comparte el cambio por WhatsApp, SMS, Telegram…"
+              className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-600 bg-emerald-600/20 text-emerald-200 text-xs font-bold active:scale-95 disabled:opacity-30"
+            >
+              <Share2 className="w-3.5 h-3.5" />Compartir
+            </button>
+          </div>
         </div>
 
         {(includeIVA || includeIGTF) && (
@@ -149,6 +170,27 @@ export const Calculator: React.FC<CalculatorProps> = ({
           </div>
         )}
       </div>
+
+      {bancosCompartir && (
+        <CompartirModal
+          datos={{
+            monto: numInput,
+            fromCurrency,
+            toCurrency,
+            divisa: selectedCurrency,
+            tasa: activeRate,
+            fuenteTasa: rateLabel,
+            fechaValor: selectedCurrency === 'USDT' ? undefined : rateDate,
+            conversion,
+            includeIVA,
+            includeIGTF,
+          }}
+          perfiles={perfiles}
+          bancos={bancosCompartir}
+          onClose={() => setBancosCompartir(null)}
+          onCrearPerfil={() => { setBancosCompartir(null); onCrearPerfil(); }}
+        />
+      )}
     </div>
   );
 };
