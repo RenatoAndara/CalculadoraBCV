@@ -1,11 +1,11 @@
 {
-  "usd": 930.0032,
-  "eur": 1012.5130839,
-  "raw_usd": "930,00320000",
-  "raw_eur": "1.012,51308390",
-  "fecha_valor": "Martes, 01 Diciembre 2026",
-  "fecha_valor_iso": "2026-12-01T00:00:00-04:00",
-  "last_updated": "2026-12-01T15:45:20.485919",
+  "usd": 932.0864,
+  "eur": 1012.29243472,
+  "raw_usd": "932,08640000",
+  "raw_eur": "1.012,29243472",
+  "fecha_valor": "Miércoles, 02 Diciembre 2026",
+  "fecha_valor_iso": "2026-12-02T00:00:00-04:00",
+  "last_updated": "2026-12-01T21:11:43.502008",
   "source": "bcv-official",
   "source_name": "BCV Oficial (Directo)",
   "rates": {
@@ -16,6 +16,14 @@
       "fecha_valor_iso": "2026-12-01T00:00:00-04:00",
       "usd": 930.0032,
       "eur": 1012.5130839
+    },
+    "next": {
+      "label": "Tasa Publicada (Miércoles, 02 Diciembre 2026)",
+      "short_label": "Próx. Día · Mié 02/12",
+      "fecha_valor": "Miércoles, 02 Diciembre 2026",
+      "fecha_valor_iso": "2026-12-02T00:00:00-04:00",
+      "usd": 932.0864,
+      "eur": 1012.29243472
     }
   },
   "history": [
@@ -120,6 +128,12 @@
       "fecha_valor_iso": "2026-12-01T00:00:00-04:00",
       "usd": 930.0032,
       "eur": 1012.5130839
+    },
+    {
+      "fecha_valor": "Miércoles, 02 Diciembre 2026",
+      "fecha_valor_iso": "2026-12-02T00:00:00-04:00",
+      "usd": 932.0864,
+      "eur": 1012.29243472
     }
   ]
 }
