@@ -1,113 +1,90 @@
-# Calculadora de Tasas BCV (Standalone Android & Web)
+Calculadora de Tasas BCV (Android y Web)
 
-Aplicación móvil standalone para celulares Android y web que permite consultar en tiempo real las tasas oficiales de cambio del **Banco Central de Venezuela (BCV)** para Dólares ($ USD) y Euros (€ EUR), y realizar conversiones instantáneas y bidireccionales con Bolívares (Bs. VES).
+Aplicación para celulares Android y web que consulta las tasas oficiales del **Banco Central de Venezuela (BCV)** para Dólares ($ USD) y Euros (€ EUR) y hace conversiones bidireccionales con Bolívares (Bs. VES).
 
 > **Desarrollado por RA 2026**
 
 ---
 
-## Características Principales
+## Características principales
 
-- **Conexión Oficial Resiliente (Multi-API con Fallback automático):**
-  1. *DolarApi* (`ve.dolarapi.com`): Tasas oficiales BCV de USD y EUR en tiempo real + tasa referencial paralela.
-  2. *CromStudio* (`datos.cromstudio.com.ve/tasa`): Respaldo secundario oficial del BCV.
-  3. *BCV Today* (`bcv.today`): Espejo estático en GitHub Pages de alta disponibilidad.
-  4. *Caché Local Offline*: Si el dispositivo no tiene internet o está en modo avión, la app inicia instantáneamente (0ms) con la última tasa guardada.
-
-- **Calculadora Bidireccional:**
-  - Conversión de Divisas (USD / EUR) a Bolívares (Bs. VES).
-  - Conversión de Bolívares (Bs. VES) a Divisas (USD / EUR).
-  - Botón de inversión de sentido (`⇄`).
-  - Botones de selección rápida de montos ($1, $5, $10, $20, $50, $100).
-  - Botón de **Copiar al portapapeles** con confirmación visual.
-
-- **Controles Requeridos:**
-  - **Botón de Reset**: Limpia inmediatamente las entradas de datos y restablece el monto a cero.
-  - **Botón de Refrescar / Actualizar**: Actualiza las tasas del BCV en tiempo real con animación de carga y estampa de tiempo.
-  - **Crédito en el frontend**: "Desarrollado por RA 2026" en el pie de página.
-
-- **Cálculo Opcional de Impuestos:**
-  - Interruptor para agregar IVA (+16%).
-  - Interruptor para agregar IGTF (+3% en pagos con divisas).
-
-- **Standalone Móvil Android:**
-  - **PWA (Progressive Web App)**: Se instala con 1 toque desde el navegador en cualquier celular Android, se agrega al cajón de aplicaciones con icono propio y corre a pantalla completa sin barra de direcciones URL.
-  - **APK Nativo (Capacitor)**: Proyecto Android completo en la carpeta `android/` listo para compilar un paquete `.apk` instalable.
+- **Tasas oficiales con respaldo automático.** Orden de consulta:
+  1. *BCV directo*: `public/bcv_rates.json`, que un GitHub Action extrae de `bcv.org.ve`. La app lo lee de `raw.githubusercontent.com` y, de respaldo, de jsDelivr. Nunca acepta datos más viejos que los guardados.
+  2. *DolarApi* (`ve.dolarapi.com`).
+  3. *CromStudio* (`datos.cromstudio.com.ve/tasa`).
+  4. *BCV Today* (`bcv.today`).
+  5. *Caché local*: sin internet, la app abre al instante con la última tasa guardada.
+- **Tasa vigente y tasa del próximo día hábil.** Se clasifican por fecha valor frente a la fecha de hoy en Caracas y se alternan con un toque, también sin conexión.
+- **Calculadora bidireccional** Divisa ↔ Bs., con botón de inversión (⇄), montos rápidos y botón **Copiar** (monto sin separador de miles y con coma decimal, listo para pegar en apps bancarias).
+- **Impuestos opcionales:** IVA 16 % e IGTF 3 %, con desglose.
+- **Actualizar:** botón que recarga las tasas y muestra la última actualización. El campo de monto tiene su propia ✕ para limpiar.
+- **Historial de 30 días** de tasas USD y EUR guardado en el teléfono, con variación diaria.
+- **USDT (Binance P2P), opcional:** apagado por defecto; promedio, compra y venta, con frecuencia de actualización a elección.
+- **Perfiles de pago (Pago Móvil) y Compartir:** los perfiles se guardan solo en el teléfono. El botón **Compartir** envía la conversión (y, si se elige, los datos de Pago Móvil) por la hoja de compartir de Android o la copia al portapapeles. El listado de bancos se actualiza cada semana desde el BCV.
+- **Crédito en pantalla:** "Desarrollado por RA 2026" en el pie.
 
 ---
 
-## Guía de Uso e Instalación en Celulares Android
+## Instalación en Android
 
-### Opción 1: Instalación Inmediata como PWA Standalone (Recomendada - Sin Descargas Pesadas)
+### Opción 1: PWA
 
-1. Inicia el servidor local o súbelo a un hosting gratuito (Vercel, Netlify, Cloudflare Pages o GitHub Pages):
-   ```bash
-   npm run dev -- --host
-   ```
-2. Desde tu celular Android conectado a la misma red WiFi (o accediendo a la URL del hosting), abre el enlace en Google Chrome.
-3. Chrome mostrará automáticamente el botón **"Instalar en tu Android"** en la parte superior, o puedes presionar el menú de tres puntos (⋮) de Chrome y seleccionar **"Instalar aplicación"** o **"Agregar a la pantalla de inicio"**.
-4. ¡Listo! La app aparecerá con su icono en el launcher de Android y funcionará 100% como app nativa, incluso sin internet ni datos móviles.
+1. Ejecuta `npm run dev -- --host` o publica el proyecto en un hosting (Vercel, Netlify, Cloudflare Pages, GitHub Pages).
+2. Abre la URL en Chrome desde el celular y elige **Instalar aplicación** o **Agregar a la pantalla de inicio**.
 
-### Opción 2: Compilación de APK Nativo con Capacitor
+### Opción 2: APK nativo (Capacitor)
 
-#### A) Compilación Automática en la Nube (GitHub Actions)
-El repositorio incluye el workflow `.github/workflows/build-apk.yml`. Al subir el proyecto a un repositorio de GitHub, la acción compila automáticamente el archivo `.apk` en los servidores de GitHub y lo deja listo para descargar en la pestaña *Actions* / *Releases*.
+**A) Compilación en GitHub Actions (recomendada).** El workflow `.github/workflows/build-apk.yml` corre en cada push a `main`, en cada pull request y de forma manual. Ejecuta las pruebas, compila y deja la APK como artefacto **`CalculadoraBCV-Android-APK`** en la pestaña *Actions* (se conserva 30 días). El archivo se llama `CalculadoraBCV-v<versión>.apk`.
 
-#### B) Compilación Local (Requiere Android Studio y JDK 17+)
-1. Sincronizar el proyecto:
-   ```bash
-   npm run cap:sync
-   ```
-2. Abrir el proyecto en Android Studio:
-   ```bash
-   npm run cap:open
-   ```
-3. En Android Studio, seleccionar **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+- Firma permanente: requiere los secretos `FIRMA_BASE64`, `FIRMA_CLAVE` y `FIRMA_ALIAS`. Con la misma firma, cada APK se instala encima de la anterior.
+- Sin esos secretos se compila una APK *debug*, que no se puede instalar sobre la versión anterior.
+- `versionName` sale de `package.json` y `versionCode` es el número de ejecución de GitHub.
 
----
-
-## Comandos Disponibles
+**B) Compilación local** (Android Studio y JDK 17+):
 
 ```bash
-# Iniciar servidor de desarrollo con acceso en red local para probar en el celular
-npm run dev -- --host
-
-# Ejecutar las pruebas unitarias automatizadas
-npm test
-
-# Compilar para producción web
-npm run build
-
-# Sincronizar cambios web al proyecto nativo de Android
 npm run cap:sync
+npm run cap:open   # Build > Build APK(s)
+```
+
+### Publicar una versión nueva
+
+1. Sube la versión: `npm version X.Y.Z --no-git-tag-version`.
+2. Agrega la entrada en `VERSION.md`.
+3. Fusiona el PR a `main`: el push compila la APK.
+
+---
+
+## Comandos
+
+```bash
+npm run dev -- --host   # servidor de desarrollo en red local
+npm test                # pruebas (vitest)
+python -m unittest scripts/test_update_bancos.py   # pruebas del actualizador de bancos
+npm run build           # compilación web de producción
+npm run cap:sync        # build + sincronizar con Android
 ```
 
 ---
 
-## Estructura del Código
+## Estructura
 
 ```text
-├── android/                   # Proyecto nativo de Android generado con Capacitor
-├── public/
-│   ├── app-icon.svg           # Icono adaptativo para Android y PWA
-│   ├── manifest.webmanifest   # Configuración de app standalone para Android
-│   └── sw.js                  # Service Worker para funcionamiento 100% offline
+├── android/                    # Proyecto nativo Capacitor (incluye CompartirPlugin.java)
+├── .github/workflows/
+│   ├── build-apk.yml           # Pruebas + build + APK firmada
+│   ├── update-bcv-rates.yml    # Extrae las tasas del BCV (lun-vie, por la tarde)
+│   └── update-bancos.yml       # Actualiza public/bancos.json cada lunes
+├── public/                     # manifest, sw.js, iconos, bcv_rates.json, bancos.json
+├── scripts/                    # update_bcv_rates.py, update_bancos.py y sus pruebas
 ├── src/
-│   ├── components/
-│   │   ├── Calculator.tsx     # Calculadora principal, botón Reset y copiado
-│   │   ├── CurrencySelector.tsx # Selector USD/EUR y botón invertir sentido (⇄)
-│   │   ├── Footer.tsx         # Pie de página 'Desarrollado por RA 2026'
-│   │   ├── Header.tsx         # Tasas oficiales BCV y botón de Refrescar
-│   │   ├── OfflineBadge.tsx   # Indicador de estado de conexión y última tasa
-│   │   ├── QuickAmounts.tsx   # Botones de montos rápidos ($5, $10, etc.)
-│   │   └── TaxCalculator.tsx  # Desglose opcional de IVA e IGTF
-│   ├── services/
-│   │   ├── rates.ts           # Servicio multi-API con fallback automático
-│   │   └── storage.ts         # Almacenamiento local para modo offline
-│   ├── utils/
-│   │   └── formatters.ts      # Formateo numérico en Bolívares y Divisas
-│   ├── App.tsx                # Componente principal con gestión de eventos PWA
-│   └── main.tsx               # Montaje React
-├── capacitor.config.ts        # Configuración nativa de Capacitor
-└── package.json
+│   ├── components/             # Calculator, Header, TaxCalculator, UsdtSwitch, HistoryModal,
+│   │                           # CompartirModal, PerfilesScreen, PerfilForm, BancoSelect, Footer…
+│   ├── services/               # rates, schedule, history, storage, usdt, bancos, profiles,
+│   │                           # perfilesValidacion, conversion, mensajes, compartir
+│   ├── data/bancosSemilla.ts   # Listado de bancos de respaldo
+│   ├── types/ y utils/
+│   └── App.tsx, main.tsx
+├── ARQUITECTURA.md  MEMORIA.md  VERSION.md
+└── capacitor.config.ts
 ```
