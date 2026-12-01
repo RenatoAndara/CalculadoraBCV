@@ -6,6 +6,10 @@ import { Calculator } from './components/Calculator';
 import { TaxCalculator } from './components/TaxCalculator';
 import { UsdtSwitch } from './components/UsdtSwitch';
 import { HistoryModal } from './components/HistoryModal';
+import { PerfilesEntrada } from './components/PerfilesEntrada';
+import { PerfilesScreen } from './components/PerfilesScreen';
+import { leerPerfiles } from './services/profiles';
+import type { PaymentProfile } from './types/payment';
 import { actualizarHistorial, leerHistorial, type EntradaHistorial } from './services/history';
 import { Footer } from './components/Footer';
 import { getLiveRates } from './services/rates';
@@ -67,6 +71,30 @@ export const App: React.FC = () => {
       window.clearInterval(id);
       document.removeEventListener('visibilitychange', revisar);
     };
+  }, []);
+
+  // Perfiles de pago (solo en el teléfono) y pantalla aparte para administrarlos.
+  // La pantalla usa el historial del navegador: así el botón Atrás de Android
+  // vuelve a la calculadora en vez de cerrar la app.
+  const [perfiles, setPerfiles] = useState<PaymentProfile[]>(() => leerPerfiles());
+  const [pantalla, setPantalla] = useState<'calculadora' | 'perfiles'>('calculadora');
+  const [perfilesNuevo, setPerfilesNuevo] = useState(false);
+
+  useEffect(() => {
+    const alAtras = () => setPantalla(history.state?.pantalla === 'perfiles' ? 'perfiles' : 'calculadora');
+    window.addEventListener('popstate', alAtras);
+    return () => window.removeEventListener('popstate', alAtras);
+  }, []);
+
+  const abrirPerfiles = useCallback((nuevo = false) => {
+    history.pushState({ pantalla: 'perfiles' }, '');
+    setPerfilesNuevo(nuevo);
+    setPantalla('perfiles');
+  }, []);
+
+  const cerrarPerfiles = useCallback(() => {
+    if (history.state?.pantalla === 'perfiles') history.back();
+    else setPantalla('calculadora');
   }, []);
 
   // Estado de la calculadora
@@ -265,6 +293,14 @@ export const App: React.FC = () => {
     <div className="app-shell min-h-[100dvh] bg-slate-950 flex flex-col items-center selection:bg-emerald-500 selection:text-slate-950">
       {/* Contenedor centralizado para celulares Android y responsive */}
       {/* Contenido centrado verticalmente cuando sobra espacio en la pantalla */}
+      {pantalla === 'perfiles' ? (
+        <PerfilesScreen
+          perfiles={perfiles}
+          onPerfilesChange={setPerfiles}
+          onClose={cerrarPerfiles}
+          abrirNuevo={perfilesNuevo}
+        />
+      ) : (
       <main className="w-full max-w-md mx-auto px-4 py-4 flex-1 flex flex-col justify-center gap-3">
         {/* Banner de instalación Standalone en Android si el navegador lo ofrece */}
         {canInstall && (
@@ -309,6 +345,9 @@ export const App: React.FC = () => {
         <Calculator
           activeRate={activeRate}
           rateLabel={rateLabel}
+          rateDate={effectiveRates.date}
+          perfiles={perfiles}
+          onCrearPerfil={() => abrirPerfiles(true)}
           selectedCurrency={selectedCurrency}
           direction={direction}
           onToggleDirection={handleToggleDirection}
@@ -333,7 +372,10 @@ export const App: React.FC = () => {
         />
 
         <UsdtSwitch enabled={usdtEnabled} refresh={usdtRefresh} onChange={handleUsdtChange} />
+
+        <PerfilesEntrada cantidad={perfiles.length} onOpen={() => abrirPerfiles(false)} />
       </main>
+      )}
 
       {/* Pie de página con créditos requeridos: Desarrollado por RA 2026 */}
       <Footer />

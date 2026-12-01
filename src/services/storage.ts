@@ -68,6 +68,8 @@ export interface UserPrefs {
   /** Mostrar tasas USDT de Binance P2P (apagado por defecto: menos conexiones) */
   usdtEnabled?: boolean;
   usdtRefresh?: UsdtRefresh;
+  /** Último perfil de pago elegido al compartir un cambio (null = sin datos de pago) */
+  perfilCompartidoId?: string | null;
 }
 
 export function getStoredPrefs(): UserPrefs {

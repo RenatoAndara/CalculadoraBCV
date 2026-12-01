@@ -58,6 +58,8 @@ graph TD
   - `TaxCalculator`: Controles independientes para inclusión de IVA e IGTF.
   - `OfflineBadge`: Indicador visual de modo offline/online y antigüedad del dato.
   - `Footer`: Firma requerida del autor (*Desarrollado por RA 2026*).
+  - `PerfilesScreen` / `PerfilForm` / `BancoSelect` / `PerfilesEntrada`: pantalla aparte para crear, editar y borrar (con advertencia) perfiles de pago; formulario de Pago Móvil con selector de tipo listo para Binance y transferencia, y selector de banco con buscador.
+  - `CompartirModal`: vista previa del mensaje, elección del perfil de pago a incluir y envío por la hoja de compartir de Android o copia al portapapeles.
 
 ### 2.2 Capa de Servicios y Estado
 - **`src/services/rates.ts`**:
@@ -66,6 +68,9 @@ graph TD
   - Orquesta el orden de conmutación en cascada.
 - **`src/services/storage.ts`**:
   - Gestiona la serialización y lectura de las preferencias del usuario y la última tasa de cambio conocida.
+- **`src/services/profiles.ts`** y **`perfilesValidacion.ts`**: perfiles de pago solo en `localStorage` (`bcv_perfiles_pago_v1`); funciones puras de crear/editar/borrar/duplicados y validación de teléfono, documento y banco. El tipo `PaymentProfile` es una unión discriminada por `tipo` (hoy `pago_movil`).
+- **`src/services/bancos.ts`** y **`src/data/bancosSemilla.ts`**: listado de bancos (`public/bancos.json`, actualizado cada semana por `scripts/update_bancos.py`), con copia guardada y listado de respaldo. Códigos siempre como texto.
+- **`src/services/conversion.ts`**, **`mensajes.ts`** y **`compartir.ts`**: aritmética de conversión compartida, textos a compartir y envío. En Android usa el plugin propio `Compartir` (`CompartirPlugin.java`, registrado en `MainActivity`); en la web, Web Share y, si no hay, el portapapeles.
 - **`src/utils/formatters.ts`**:
   - Formatea números en estándar venezolano (coma como separador decimal y punto para millares), así como tiempos relativos (*"hace 5 min"*).
 
