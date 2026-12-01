@@ -121,5 +121,13 @@ class PruebasRespaldo(unittest.TestCase):
         self.assertTrue(u.encontrar_pdfs(html)[0].endswith("instituciones_cce.pdf"))
 
 
+    def test_extrae_el_pdf_del_visor_pdfjs_del_bcv(self):
+        html = '<iframe src="/sites/all/libraries/pdf.js/web/viewer.html?file=https%3A%2F%2Fbcv.org.ve%2Fsystem%2Ffiles%2Fdocumentos%2Fibp_activas_en_el_scce_2025.pdf"></iframe>'
+        self.assertEqual(
+            u.encontrar_pdfs(html)[0],
+            "https://bcv.org.ve/system/files/documentos/ibp_activas_en_el_scce_2025.pdf",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -35,7 +35,7 @@ import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 
 PAGINA_BCV = (
     "https://bcv.org.ve/instituciones-bancarias-participantes-en-la-camara-de-compensacion-electronica"
@@ -82,7 +82,14 @@ def encontrar_pdfs(html: str, base: str = PAGINA_BCV) -> list[str]:
             f"Inicio del texto: {resumen!r}"
         )
     clave = re.compile(r"camara|compensa|institucion|bancari|banco|cce", re.IGNORECASE)
-    urls = [urljoin(base, e) for e in enlaces]
+    urls = []
+    for e in enlaces:
+        u = urljoin(base, e.replace("&amp;", "&"))
+        # El BCV muestra el PDF dentro del visor pdf.js: viewer.html?file=<url del PDF>
+        objetivo = parse_qs(urlparse(u).query).get("file")
+        if objetivo:
+            urls.append(urljoin(base, objetivo[0]))
+        urls.append(u)
     unicas = list(dict.fromkeys(urls))
     return sorted(unicas, key=lambda u: 0 if clave.search(u) else 1)
 
