@@ -66,11 +66,17 @@ def descargar(url: str, timeout: int = 30) -> bytes:
 
 
 def encontrar_pdf(html: str, base: str = PAGINA_BCV) -> str:
-    """URL del PDF del listado dentro de la página del BCV (prefiere nombres que lo describan)."""
-    enlaces = re.findall(r'href=["\']([^"\']+?\.pdf[^"\']*)["\']', html, re.IGNORECASE)
+    """URL del PDF del listado dentro de la página del BCV (href, src o data; prefiere nombres que lo describan)."""
+    enlaces = re.findall(
+        r'(?:href|src|data)\s*=\s*["\']([^"\']*?(?:\.pdf|/system/files/)[^"\']*)["\']', html, re.IGNORECASE
+    )
     if not enlaces:
-        raise ErrorBancos("No se encontró ningún enlace a PDF en la página del BCV.")
-    clave = re.compile(r"camara|compensa|institucion|bancari|banco", re.IGNORECASE)
+        resumen = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))[:300]
+        raise ErrorBancos(
+            f"No se encontró ningún enlace a PDF en la página del BCV ({len(html)} caracteres recibidos). "
+            f"Inicio del texto: {resumen!r}"
+        )
+    clave = re.compile(r"camara|compensa|institucion|bancari|banco|cce", re.IGNORECASE)
     elegido = next((e for e in enlaces if clave.search(e)), enlaces[0])
     return urljoin(base, elegido)
 
