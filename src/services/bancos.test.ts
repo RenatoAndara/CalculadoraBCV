@@ -10,9 +10,21 @@ describe('listado de respaldo', () => {
     expect(codigos.every((c) => /^\d{4}$/.test(c))).toBe(true);
     expect(new Set(codigos).size).toBe(codigos.length);
   });
-  it('coincide con public/bancos.json (misma lista que publica el actualizador)', () => {
+  it('public/bancos.json es válido y compatible con el listado de respaldo', () => {
     const json = JSON.parse(bancosCrudo);
-    expect(normalizarBancos(json)).toEqual(BANCOS_SEMILLA);
+    const publicados = normalizarBancos(json);
+    expect(publicados).not.toBeNull();
+    if (!publicados) return;
+    const codigosPublicados = new Set(publicados.map((b) => b.codigo));
+    // El actualizador del BCV nunca elimina bancos (solo actualiza nombres o marca activo=false)
+    for (const semilla of BANCOS_SEMILLA) {
+      expect(codigosPublicados.has(semilla.codigo)).toBe(true);
+    }
+    const ofrecidos = bancosParaPagoMovil(publicados).map((b) => b.codigo);
+    expect(ofrecidos).toContain('0102');
+    expect(ofrecidos).toContain('0105');
+    expect(ofrecidos).toContain('0134');
+    expect(ofrecidos).not.toContain('0001');
   });
   it('marca como inactivos los bancos liquidados y no ofrece el BCV en Pago Móvil', () => {
     const ofrecidos = bancosParaPagoMovil(BANCOS_SEMILLA).map((b) => b.codigo);
