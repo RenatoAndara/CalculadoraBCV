@@ -4,49 +4,49 @@
   "bancos": [
     {
       "codigo": "0001",
-      "nombre": "Banco Central de Venezuela",
+      "nombre": "BANCO CENTRAL DE VENEZUELA",
       "corto": "BCV",
       "activo": true,
       "pagoMovil": false
     },
     {
       "codigo": "0102",
-      "nombre": "Banco de Venezuela, S.A. Banco Universal",
+      "nombre": "BANCO DE VENEZUELA, S.A. BANCO UNIVERSAL",
       "corto": "Banco de Venezuela",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0104",
-      "nombre": "Banco Venezolano de Crédito, S.A. Banco Universal",
+      "nombre": "BANCO VENEZOLANO DE CRÉDITO, S.A BANCO UNIVERSAL",
       "corto": "Venezolano de Crédito",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0105",
-      "nombre": "Banco Mercantil, C.A. Banco Universal",
+      "nombre": "BANCO MERCANTIL C.A., BANCO UNIVERSAL",
       "corto": "Mercantil",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0108",
-      "nombre": "Banco Provincial, S.A. Banco Universal",
+      "nombre": "BANCO PROVINCIAL, S.A. BANCO UNIVERSAL",
       "corto": "BBVA Provincial",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0114",
-      "nombre": "Banco del Caribe, C.A. Banco Universal",
+      "nombre": "BANCO DEL CARIBE C.A., BANCO UNIVERSAL",
       "corto": "Bancaribe",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0115",
-      "nombre": "Banco Exterior, C.A. Banco Universal",
+      "nombre": "BANCO EXTERIOR C.A., BANCO UNIVERSAL",
       "corto": "Banco Exterior",
       "activo": true,
       "pagoMovil": true
@@ -60,119 +60,119 @@
     },
     {
       "codigo": "0128",
-      "nombre": "Banco Caroní, C.A. Banco Universal",
+      "nombre": "BANCO CARONÍ C.A., BANCO UNIVERSAL",
       "corto": "Banco Caroní",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0134",
-      "nombre": "Banesco Banco Universal, C.A.",
+      "nombre": "BANESCO BANCO UNIVERSAL, C.A.",
       "corto": "Banesco",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0137",
-      "nombre": "Banco Sofitasa Banco Universal, C.A.",
+      "nombre": "BANCO SOFITASA BANCO UNIVERSAL, C.A .",
       "corto": "Sofitasa",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0138",
-      "nombre": "Banco Plaza, Banco Universal",
+      "nombre": "BANCO PLAZA, BANCO UNIVERSAL",
       "corto": "Banco Plaza",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0146",
-      "nombre": "Banco de la Gente Emprendedora, C.A.",
+      "nombre": "BANCO DE LA GENTE EMPRENDEDORA C.A.",
       "corto": "Bangente",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0151",
-      "nombre": "Banco Fondo Común, C.A. Banco Universal",
+      "nombre": "BANCO FONDO COMÚN, C.A BANCO UNIVERSAL",
       "corto": "BFC",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0156",
-      "nombre": "100% Banco, Banco Universal, C.A.",
+      "nombre": "100% BANCO, BANCO COMERCIAL, C.A",
       "corto": "100% Banco",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0157",
-      "nombre": "DelSur, Banco Universal, C.A.",
+      "nombre": "DELSUR, BANCO UNIVERSAL C.A.",
       "corto": "DelSur",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0163",
-      "nombre": "Banco del Tesoro, C.A. Banco Universal",
+      "nombre": "BANCO DEL TESORO C.A., BANCO UNIVERSAL",
       "corto": "Banco del Tesoro",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0166",
-      "nombre": "Banco Agrícola de Venezuela, C.A. Banco Universal",
+      "nombre": "BANCO AGRÍCOLA DE VENEZUELA C.A., BANCO UNIVERSAL",
       "corto": "Banco Agrícola",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0168",
-      "nombre": "Bancrecer, S.A. Banco Microfinanciero",
+      "nombre": "BANCRECER S.A., BANCO MICROFINANCIERO",
       "corto": "Bancrecer",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0169",
-      "nombre": "R4, Banco Microfinanciero, C.A.",
+      "nombre": "R4, BANCO MICROFINANCIERO, C.A.",
       "corto": "R4",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0171",
-      "nombre": "Banco Activo, C.A. Banco Universal",
+      "nombre": "BANCO ACTIVO C.A., BANCO UNIVERSAL",
       "corto": "Banco Activo",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0172",
-      "nombre": "Bancamiga Banco Universal, C.A.",
+      "nombre": "BANCAMIGA BANCO UNIVERSAL, C.A.",
       "corto": "Bancamiga",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0173",
-      "nombre": "Banco Internacional de Desarrollo, C.A. Banco Universal",
+      "nombre": "BANCO INTERNACIONAL DE DESARROLLO C.A., BANCO UNIVERSAL",
       "corto": "BID",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0174",
-      "nombre": "Banplus Banco Universal, C.A.",
+      "nombre": "BANPLUS BANCO UNIVERSAL, C.A.",
       "corto": "Banplus",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0175",
-      "nombre": "Banco Digital de los Trabajadores, Banco Universal, C.A.",
+      "nombre": "BANCO DIGITAL DE LOS TRABAJADORES, BANCO UNIVERSAL C.A.",
       "corto": "BDT",
       "activo": true,
       "pagoMovil": true
@@ -186,14 +186,14 @@
     },
     {
       "codigo": "0177",
-      "nombre": "Banco de la Fuerza Armada Nacional Bolivariana, B.U.",
+      "nombre": "BANCO DE LA FUERZA ARMADA NACIONAL BOLIVARIANA, B.U.",
       "corto": "BANFANB",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0178",
-      "nombre": "N58 Banco Digital, Banco Microfinanciero",
+      "nombre": "N58 BANCO DIGITAL, BANCO MICROFINANCIERO",
       "corto": "N58 Banco Digital",
       "activo": true,
       "pagoMovil": true
@@ -207,14 +207,14 @@
     },
     {
       "codigo": "0191",
-      "nombre": "Banco Nacional de Crédito, C.A. Banco Universal",
+      "nombre": "BANCO NACIONAL DE CRÉDITO C.A., BANCO UNIVERSAL",
       "corto": "BNC",
       "activo": true,
       "pagoMovil": true
     },
     {
       "codigo": "0601",
-      "nombre": "Instituto Municipal de Crédito Popular",
+      "nombre": "INSTITUTO MUNICIPAL DE CRÉDITO POPULAR",
       "corto": "IMCP",
       "activo": true,
       "pagoMovil": true
