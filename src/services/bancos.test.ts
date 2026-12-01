@@ -1,6 +1,6 @@
 // Pruebas del listado de bancos — Autor: Renato Andara
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import bancosCrudo from '../../public/bancos.json?raw';
 import { BANCOS_SEMILLA } from '../data/bancosSemilla';
 import { bancosParaPagoMovil, etiquetaBanco, filtrarBancos, normalizarBancos } from './bancos';
 
@@ -11,7 +11,7 @@ describe('listado de respaldo', () => {
     expect(new Set(codigos).size).toBe(codigos.length);
   });
   it('coincide con public/bancos.json (misma lista que publica el actualizador)', () => {
-    const json = JSON.parse(readFileSync('public/bancos.json', 'utf-8'));
+    const json = JSON.parse(bancosCrudo);
     expect(normalizarBancos(json)).toEqual(BANCOS_SEMILLA);
   });
   it('marca como inactivos los bancos liquidados y no ofrece el BCV en Pago Móvil', () => {
