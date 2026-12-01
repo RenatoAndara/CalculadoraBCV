@@ -92,5 +92,42 @@ class PruebasActualizar(unittest.TestCase):
         )
 
 
+class PruebasRespaldo(unittest.TestCase):
+    CSV = "codigo,nombre\n0102,BANCO DE VENEZUELA\n0134,BANESCO\n0199,BANCO NUEVO DE PRUEBA\nxx,basura\n"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp()) / "bancos.json"
+        self.tmp.write_text((RAIZ / "public" / "bancos.json").read_text(encoding="utf-8"), encoding="utf-8")
+
+    def test_parsea_csv_y_ajusta_mayusculas(self):
+        r = u.parsear_csv_respaldo(self.CSV)
+        self.assertEqual(r, {"0102": "Banco De Venezuela", "0134": "Banesco", "0199": "Banco Nuevo De Prueba"})
+
+    def test_respaldo_solo_agrega_y_no_desactiva_ni_pisa_nombres(self):
+        completo = {b["codigo"]: b["nombre"] for b in ACTUAL if b["activo"] and b["codigo"] != "0166"}
+        completo["0199"] = "Banco Nuevo De Prueba"
+        self.assertTrue(u.actualizar("", self.tmp, respaldo=completo))  # 0166 falta en el respaldo
+        b = {x["codigo"]: x for x in json.loads(self.tmp.read_text(encoding="utf-8"))["bancos"]}
+        self.assertTrue(b["0166"]["activo"])
+        self.assertTrue(b["0199"]["activo"])
+        self.assertEqual(b["0134"]["nombre"], next(x["nombre"] for x in ACTUAL if x["codigo"] == "0134"))
+
+    def test_respaldo_incompleto_se_rechaza(self):
+        with self.assertRaises(u.ErrorBancos):
+            u.actualizar("", self.tmp, respaldo={"0102": "A", "0134": "B"})
+
+    def test_candidatos_pdf_priorizan_los_que_describen_el_listado(self):
+        html = '<a href="/x/otro.pdf">a</a><iframe src="/system/files/documentos/instituciones_cce.pdf"></iframe>'
+        self.assertTrue(u.encontrar_pdfs(html)[0].endswith("instituciones_cce.pdf"))
+
+
+    def test_extrae_el_pdf_del_visor_pdfjs_del_bcv(self):
+        html = '<iframe src="/sites/all/libraries/pdf.js/web/viewer.html?file=https%3A%2F%2Fbcv.org.ve%2Fsystem%2Ffiles%2Fdocumentos%2Fibp_activas_en_el_scce_2025.pdf"></iframe>'
+        self.assertEqual(
+            u.encontrar_pdfs(html)[0],
+            "https://bcv.org.ve/system/files/documentos/ibp_activas_en_el_scce_2025.pdf",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

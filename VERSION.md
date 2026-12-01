@@ -18,7 +18,7 @@ Todas las modificaciones notables de este proyecto están documentadas en este a
 
 ### 🏦 Bancos de Venezuela, con actualización semanal
 - [`public/bancos.json`](public/bancos.json): código (siempre texto, `"0134"`), nombre oficial, nombre corto y estado, tomado del listado de la Cámara de Compensación Electrónica del BCV. Los bancos liquidados (BOD, Citibank, Novo Banco) quedan como inactivos y el BCV (0001) no se ofrece en Pago Móvil.
-- [`scripts/update_bancos.py`](scripts/update_bancos.py) + [`update-bancos.yml`](.github/workflows/update-bancos.yml): cada lunes (6:00 am, hora de Venezuela) lee el PDF oficial del BCV. **Nunca borra un banco** (los desactiva) y **no escribe nada** si el resultado es dudoso (menos de 20 bancos, faltan Banesco/Mercantil/Venezuela o se darían de baja más de 5 de golpe).
+- [`scripts/update_bancos.py`](scripts/update_bancos.py) + [`update-bancos.yml`](.github/workflows/update-bancos.yml): cada lunes (6:00 am, hora de Venezuela) lee el PDF oficial del BCV; si no lo logra, usa como respaldo el gist de arodu (solo agrega bancos nuevos, nunca desactiva). **Nunca borra un banco** (los desactiva) y **no escribe nada** si el resultado es dudoso (menos de 20 bancos, faltan Banesco/Mercantil/Venezuela o se darían de baja más de 5 de golpe).
 - La app descarga el listado solo al abrir la pantalla de perfiles y como mucho una vez por semana; sin conexión usa la copia guardada o el listado de respaldo incluido en la app.
 
 ### 🧪 Pruebas

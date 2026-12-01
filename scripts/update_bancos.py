@@ -4,6 +4,9 @@ Actualiza public/bancos.json con las instituciones bancarias participantes en la
 Cámara de Compensación Electrónica, según el listado oficial (PDF) del BCV.
 Autor: Renato Andara (RA 2026)
 
+Fuente principal: PDF oficial del BCV. Respaldo: gist de arodu (CSV mantenido a mano), que solo
+AGREGA bancos nuevos: como puede estar incompleto, nunca desactiva nada.
+
 Uso en GitHub Actions (semanal):  python scripts/update_bancos.py
 Pruebas manuales sin red:         python scripts/update_bancos.py --pdf listado.pdf --dry-run
                                   python scripts/update_bancos.py --texto listado.txt --dry-run
@@ -20,6 +23,8 @@ Requiere `pdftotext` (paquete poppler-utils) solo para leer el PDF; sin otras de
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import os
 import re
@@ -30,7 +35,7 @@ import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlparse
 
 PAGINA_BCV = (
     "https://bcv.org.ve/instituciones-bancarias-participantes-en-la-camara-de-compensacion-electronica"
@@ -65,8 +70,8 @@ def descargar(url: str, timeout: int = 30) -> bytes:
         return r.read()
 
 
-def encontrar_pdf(html: str, base: str = PAGINA_BCV) -> str:
-    """URL del PDF del listado dentro de la página del BCV (href, src o data; prefiere nombres que lo describan)."""
+def encontrar_pdfs(html: str, base: str = PAGINA_BCV) -> list[str]:
+    """URLs candidatas al PDF del listado (href, src o data), las que más lo describen primero."""
     enlaces = re.findall(
         r'(?:href|src|data)\s*=\s*["\']([^"\']*?(?:\.pdf|/system/files/)[^"\']*)["\']', html, re.IGNORECASE
     )
@@ -77,8 +82,67 @@ def encontrar_pdf(html: str, base: str = PAGINA_BCV) -> str:
             f"Inicio del texto: {resumen!r}"
         )
     clave = re.compile(r"camara|compensa|institucion|bancari|banco|cce", re.IGNORECASE)
-    elegido = next((e for e in enlaces if clave.search(e)), enlaces[0])
-    return urljoin(base, elegido)
+    urls = []
+    for e in enlaces:
+        u = urljoin(base, e.replace("&amp;", "&"))
+        # El BCV muestra el PDF dentro del visor pdf.js: viewer.html?file=<url del PDF>
+        objetivo = parse_qs(urlparse(u).query).get("file")
+        if objetivo:
+            urls.append(urljoin(base, objetivo[0]))
+        urls.append(u)
+    unicas = list(dict.fromkeys(urls))
+    return sorted(unicas, key=lambda u: 0 if clave.search(u) else 1)
+
+
+def encontrar_pdf(html: str, base: str = PAGINA_BCV) -> str:
+    return encontrar_pdfs(html, base)[0]
+
+
+def descargar_pdf_con_listado(html: str) -> str:
+    """Prueba cada enlace candidato hasta hallar un PDF real que contenga códigos de banco."""
+    motivos = []
+    for url in encontrar_pdfs(html)[:10]:
+        try:
+            datos = descargar(url)
+        except Exception as e:
+            motivos.append(f"{url}: no se pudo descargar ({e})")
+            continue
+        if not datos.startswith(b"%PDF"):
+            motivos.append(f"{url}: no es un PDF (empieza con {datos[:40]!r})")
+            continue
+        try:
+            texto = pdf_a_texto(datos)
+        except ErrorBancos as e:
+            motivos.append(f"{url}: {e}")
+            continue
+        if len(parsear_bancos(texto)) >= MIN_BANCOS:
+            print(f"PDF oficial: {url}")
+            return texto
+        motivos.append(f"{url}: es un PDF pero no trae la tabla de bancos")
+    raise ErrorBancos("Ningún enlace dio el listado de bancos:\n  " + "\n  ".join(motivos))
+
+
+# ---------- Respaldo: gist de arodu ----------
+GIST_RESPALDO = "https://api.github.com/gists/af242b5e3d7fc4e4fb2710c76ec41fae"
+
+
+def parsear_csv_respaldo(texto: str) -> dict[str, str]:
+    """{codigo: nombre} desde un CSV 'código,nombre'; ignora encabezados y filas raras."""
+    bancos: dict[str, str] = {}
+    for fila in csv.reader(io.StringIO(texto)):
+        celdas = [c.strip() for c in fila]
+        if len(celdas) >= 2 and re.fullmatch(r"0\d{3}", celdas[0]) and celdas[1]:
+            nombre = celdas[1].title() if celdas[1].isupper() else celdas[1]
+            bancos.setdefault(celdas[0], re.sub(r"\s+", " ", nombre))
+    return bancos
+
+
+def leer_respaldo() -> dict[str, str]:
+    datos = json.loads(descargar(GIST_RESPALDO).decode("utf-8"))
+    for nombre, f in datos.get("files", {}).items():
+        if nombre.lower().endswith(".csv"):
+            return parsear_csv_respaldo(f.get("content", ""))
+    raise ErrorBancos("El gist de respaldo no trae ningún archivo .csv.")
 
 
 def pdf_a_texto(pdf: bytes) -> str:
@@ -129,14 +193,15 @@ def nombre_corto(nombre: str) -> str:
     return corto or nombre
 
 
-def fusionar(existentes: list[dict], oficial: dict[str, str]) -> list[dict]:
-    """Aplica el listado oficial sobre el existente sin borrar nada."""
+def fusionar(existentes: list[dict], oficial: dict[str, str], desactivar: bool = True) -> list[dict]:
+    """Aplica el listado sobre el existente sin borrar nada. Con desactivar=False (respaldo) solo agrega."""
     por_codigo = {b["codigo"]: dict(b) for b in existentes}
     for codigo, nombre in oficial.items():
         if codigo in por_codigo:
-            b = por_codigo[codigo]
-            b["nombre"] = nombre
-            b["activo"] = True
+            if desactivar:  # el respaldo no pisa nombres oficiales ni reactiva bancos
+                b = por_codigo[codigo]
+                b["nombre"] = nombre
+                b["activo"] = True
         else:
             por_codigo[codigo] = {
                 "codigo": codigo,
@@ -145,9 +210,10 @@ def fusionar(existentes: list[dict], oficial: dict[str, str]) -> list[dict]:
                 "activo": True,
                 "pagoMovil": codigo != "0001",
             }
-    for codigo, b in por_codigo.items():
-        if codigo not in oficial:
-            b["activo"] = False
+    if desactivar:
+        for codigo, b in por_codigo.items():
+            if codigo not in oficial:
+                b["activo"] = False
     return [
         {k: b[k] for k in ("codigo", "nombre", "corto", "activo", "pagoMovil")}
         for _, b in sorted(por_codigo.items())
@@ -171,12 +237,12 @@ def hoy_caracas() -> str:
     return (datetime.now(timezone.utc) - timedelta(hours=4)).strftime("%Y-%m-%d")
 
 
-def actualizar(texto: str, ruta_json: Path = RUTA_JSON, dry_run: bool = False) -> bool:
+def actualizar(texto: str, ruta_json: Path = RUTA_JSON, dry_run: bool = False, respaldo: dict[str, str] | None = None) -> bool:
     """Devuelve True si el listado cambió (y se escribió, salvo dry_run)."""
     actual = json.loads(ruta_json.read_text(encoding="utf-8"))
     existentes = actual["bancos"]
-    oficial = parsear_bancos(texto)
-    resultado = fusionar(existentes, oficial)
+    oficial = respaldo if respaldo is not None else parsear_bancos(texto)
+    resultado = fusionar(existentes, oficial, desactivar=respaldo is None)
     validar(existentes, oficial, resultado)
 
     if resultado == existentes:
@@ -211,17 +277,17 @@ def main() -> int:
 
     try:
         if args.texto:
-            texto = Path(args.texto).read_text(encoding="utf-8")
+            cambio = actualizar(Path(args.texto).read_text(encoding="utf-8"), dry_run=args.dry_run)
         else:
-            if args.pdf:
-                pdf = Path(args.pdf).read_bytes()
-            else:
-                html = descargar(PAGINA_BCV).decode("utf-8", errors="ignore")
-                url_pdf = encontrar_pdf(html)
-                print(f"PDF oficial: {url_pdf}")
-                pdf = descargar(url_pdf)
-            texto = pdf_a_texto(pdf)
-        cambio = actualizar(texto, dry_run=args.dry_run)
+            try:
+                if args.pdf:
+                    texto = pdf_a_texto(Path(args.pdf).read_bytes())
+                else:
+                    texto = descargar_pdf_con_listado(descargar(PAGINA_BCV).decode("utf-8", errors="ignore"))
+                cambio = actualizar(texto, dry_run=args.dry_run)
+            except Exception as e_bcv:
+                print(f"::warning::No se pudo leer el listado del BCV ({e_bcv}). Se usa el respaldo (gist de arodu): solo agrega bancos nuevos.")
+                cambio = actualizar("", dry_run=args.dry_run, respaldo=leer_respaldo())
     except ErrorBancos as e:
         print(f"::error::{e}", file=sys.stderr)
         print(f"No se modificó public/bancos.json. Motivo: {e}", file=sys.stderr)
