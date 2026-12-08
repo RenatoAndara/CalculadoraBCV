@@ -27,7 +27,8 @@ def texto_oficial(extra="", omitir=()):
 class PruebasParseo(unittest.TestCase):
     def test_lee_codigo_como_texto_y_nombre_sin_columnas_extra(self):
         b = u.parsear_bancos(texto_oficial())
-        self.assertEqual(b["0134"], "Banesco Banco Universal, C.A.")
+        nombre_banesco = next(x["nombre"] for x in ACTUAL if x["codigo"] == "0134")  # el JSON real guarda el nombre tal como lo publica el BCV
+        self.assertEqual(b["0134"], nombre_banesco)
         self.assertTrue(all(len(c) == 4 and c.startswith("0") for c in b))
         self.assertFalse(any(v.endswith(" Banca") for v in b.values()))  # la columna extra se descarta
 
