@@ -5,21 +5,13 @@
   "raw_eur": "1.015,20719760",
   "fecha_valor": "Martes, 22 Diciembre 2026",
   "fecha_valor_iso": "2026-12-22T00:00:00-04:00",
-  "last_updated": "2026-12-22T03:37:21.013258",
+  "last_updated": "2026-12-22T06:27:23.601354",
   "source": "bcv-official",
   "source_name": "BCV Oficial (Directo)",
   "rates": {
     "current": {
-      "label": "Tasa Vigente (Lunes, 21 Diciembre 2026)",
+      "label": "Tasa Vigente (Martes, 22 Diciembre 2026)",
       "short_label": "Vigente Hoy",
-      "fecha_valor": "Lunes, 21 Diciembre 2026",
-      "fecha_valor_iso": "2026-12-21T00:00:00-04:00",
-      "usd": 947.4028,
-      "eur": 1011.44722928
-    },
-    "next": {
-      "label": "Tasa Publicada (Martes, 22 Diciembre 2026)",
-      "short_label": "Próx. Día · Mar 22/12",
       "fecha_valor": "Martes, 22 Diciembre 2026",
       "fecha_valor_iso": "2026-12-22T00:00:00-04:00",
       "usd": 948.4638,
